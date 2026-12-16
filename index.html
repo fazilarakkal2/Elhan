@@ -887,6 +887,58 @@ button.ghost { background: transparent; color: var(--acc); padding: 8px; font-we
 </div>
 
 <!-- INCOMING CALL OVERLAY -->
+  <!-- ATTACH / CAMERA MENU (Photo, Document, Location, Contact, Event) -->
+<div id="attachMenu" hidden>
+  <div class="card">
+    <b>Share in chat</b>
+    <button type="button" id="attPhoto">📷 Photo</button>
+    <button type="button" id="attDoc">📄 Document</button>
+    <button type="button" id="attLoc">📍 Location</button>
+    <button type="button" id="attContact">👤 Contact</button>
+    <button type="button" id="attEvent">📅 Event</button>
+    <button type="button" class="ghost" id="attClose">Cancel</button>
+  </div>
+</div>
+
+<!-- LOCATION SHARE MODAL -->
+<div id="locModal" hidden>
+  <div class="card">
+    <b>Share location</b>
+    <div id="locStatus" style="color:var(--mute);font-size:13px">Fetching your GPS coordinates...</div>
+    <input id="locLabel" placeholder="Place name or note (optional)">
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button type="button" class="ghost" id="locNo">Cancel</button>
+      <button type="button" id="locSend" disabled>Send location</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT SHARE MODAL -->
+<div id="contactModal" hidden>
+  <div class="card">
+    <b>Share contact</b>
+    <input id="cntName" placeholder="Contact name">
+    <input id="cntPhone" type="tel" placeholder="Phone number or @username">
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button type="button" class="ghost" id="cntNo">Cancel</button>
+      <button type="button" id="cntSend">Send contact</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD / SHARE EVENT MODAL -->
+<div id="eventModal" hidden>
+  <div class="card">
+    <b>Add &amp; share event</b>
+    <input id="evTitle" placeholder="Event title (e.g. Delivery / Meeting)">
+    <input id="evStart" type="datetime-local">
+    <input id="evNote" placeholder="Location or notes (optional)">
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button type="button" class="ghost" id="evNo">Cancel</button>
+      <button type="button" id="evSend">Share event</button>
+    </div>
+  </div>
+</div>
 <div id="incoming" hidden>
   <h1 style="font-size:30px;color:#fff" id="callerName"></h1>
   <div style="color:#8696a0">is calling you</div>
